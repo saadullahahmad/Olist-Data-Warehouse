@@ -1,0 +1,21 @@
+use database Olist
+define cube ItemSales [PurchaseDate, Customer, Product, Seller, OrderStatus]:
+    merchandise_ct = sum(price_ct), freight_total_ct = sum(freight_ct),
+    items = count(*), orders = count(distinct order_id)
+define dimension PurchaseDate as (day, month, quarter, year)
+define dimension Customer as (customer_id, buyer, city, state)
+define dimension Product as (product_id, category)
+define dimension Seller as (seller_id)
+define dimension OrderStatus as (status)
+
+-- Logical roll-ups, from detailed to general
+-- PurchaseDate: day -> month -> quarter -> year -> ALL
+-- Customer: customer_id -> (state, city) -> state -> ALL
+-- Product: product_id -> category -> ALL
+-- Seller: seller_id -> ALL. OrderStatus: status -> ALL.
+-- Detail key: (order_id, line_no). Buyer is a separate attribute.
+-- Reporting slice: OrderStatus.status = 'delivered'
+-- Sales BRL = merchandise_ct / 100. Freight BRL = freight_total_ct / 100.
+-- AOV BRL = merchandise_ct / (100 * orders)
+-- Freight % = 100 * freight_total_ct / merchandise_ct
+-- Use NULL for zero denominators. Recalculate distinct orders at each level.

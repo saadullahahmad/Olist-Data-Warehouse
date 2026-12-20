@@ -1,0 +1,8 @@
+status,items,orders
+delivered,110197,96478
+shipped,1185,1106
+canceled,542,461
+invoiced,359,312
+processing,357,301
+unavailable,7,6
+approved,3,2

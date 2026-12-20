@@ -1,2 +1,31 @@
-# Olist-Data-Warehouse
-UMT Data Warehousing and Business Intelligence • Module 1 ETL and analysis • Module 2 SQLite warehouse and KPI validation
+# Olist marketplace sales and product demand
+
+University of Management and Technology · Data Warehousing and Business Intelligence · Category B
+
+[Download both modules](https://github.com/saadullahahmad/Olist-Data-Warehouse/archive/refs/heads/main.zip)
+
+| Sequence | Scope | Start here |
+| --- | --- | --- |
+| 01 | Five Olist sources, cleaning, joins and descriptive analysis | [Module 1](Module1/) |
+| 02 | Star schema, integrity checks, five SQL analyses and six validated KPIs | [Module 2](Module2/) |
+
+## Reproduce the analysis
+
+Extract the repository archive before running the scripts. The Module 1 transformation reads the five original CSV tables from Olist. Use Python with pandas 2.2.3 for Module 1. From the repository root run the following commands in order.
+
+```sh
+python Module1/code/etl.py
+python Module1/code/summary.py
+python prepare_inputs.py
+python Module2/build.py
+```
+
+The second module uses Python's standard library. Open the generated Module2/Olist.sqlite with a SQLite client and execute [the five queries](Module2/sql/04_analysis.sql) and [KPI calculations](Module2/sql/05_kpis.sql). The [validation output](Module2/results/validation.csv) compares SQL totals with the cleaned headers and items. The optional PyQt5 viewer displays the results without modifying the database.
+
+### Expected results
+
+112,650 source items, 110,197 delivered units, 96,478 delivered orders, R$13,221,498.11 in merchandise sales and R$2,198,275.64 in freight. The largest category by merchandise value was Health Beauty. Bed Bath Table led by units.
+
+### Data and attribution
+
+[Olist, Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). The project uses orders, order items, customers, products and the product category translation table. Preserve Olist attribution and follow the dataset terms. This is an academic analysis of Brazilian transactions. No simulated transactions are included. OpenAI Codex assisted with code, testing and writing.

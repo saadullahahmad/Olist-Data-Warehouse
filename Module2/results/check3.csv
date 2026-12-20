@@ -1,0 +1,7 @@
+relation,rows
+fact_item,112650
+dim_date,616
+dim_customer,98666
+dim_product,32951
+dim_seller,3095
+dim_status,7

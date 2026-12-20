@@ -1,0 +1,6 @@
+table,raw,clean,duplicates_removed,missing_before,missing_after
+customers,99441,99441,0,0,0
+orders,99441,99441,0,4908,4908
+order_items,112650,112650,0,0,0
+products,32951,32951,0,2448,2448
+translation,71,71,0,0,0

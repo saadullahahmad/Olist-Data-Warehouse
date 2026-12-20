@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><title>Olist | Marketplace performance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#143444;font:16px Arial,sans-serif}main{max-width:1280px;margin:auto;padding:28px}header,nav,.r{display:flex;justify-content:space-between;align-items:center;gap:12px}small{letter-spacing:2px;color:#08796f;font-weight:bold}h1{margin:8px 0;font-size:32px}button,select{border:1px solid #bfd3d4;background:white;padding:12px;border-radius:7px;font:inherit;color:inherit;cursor:pointer}.active{background:#113344;color:white}.grid{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin:22px 0}article{padding:22px;background:white;border-radius:12px;border:1px solid #dce6e6}strong{display:block;font-size:29px;margin-top:12px}section{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}h2{font-size:20px;margin:0 0 20px}.r{font-size:15px;height:37px}.r span{width:31%}.r b{width:85px;text-align:right}.r div{flex:1;background:#edf2f3}i{display:block;height:14px;background:#088579}footer{margin-top:20px;color:#49616a}svg{width:100%} @media(max-width:850px){section,.grid{grid-template-columns:1fr}header,nav{flex-wrap:wrap}}
+</style><main>
+<header><div><small>OLIST &nbsp; / &nbsp; BRAZIL &nbsp; + &nbsp; DELIVERED ORDERS</small><h1 id="title"></h1></div>
+<nav><button id="a" onclick="render(0)">Sales</button><button id="b" onclick="render(1)">Product mix</button><select aria-label="Purchase year" id="year" onchange="render(mode)"><option value="">All years</option><option>2016</option><option>2017</option><option>2018</option></select></nav></header>
+<div class=grid id="cards"></div><section><article id="left"></article><article id="right"></article></section>
+<footer>Source: Olist via Kaggle · Purchase dates 15 Sep 2016 – 29 Aug 2018 · BRL · Item sales exclude freight · Partial years at both ends.</footer></main>
+<script>
+const data=DATAHERE, fmt=n=>Math.round(n).toLocaleString('en-US'), el=id=>document.getElementById(id);
+let mode=0;
+function render(v){
+mode=v;let rows=data.filter(r=>r[0].startsWith(el('year').value));
+el('a').className=v?'':'active';el('b').className=v?'active':'';
+el('title').textContent=v?'Product mix by value and volume':'Marketplace sales';
+let sum=k=>rows.reduce((s,r)=>s+r[k],0)/100, orders=new Set(rows.map(r=>r[3])).size;
+el('cards').innerHTML=[['Item sales (R$)',fmt(sum(4))],['Distinct orders',fmt(orders)],['Items sold',fmt(rows.length)],['Average order (R$)',(sum(4)/orders).toFixed(2)]].map(([k,x])=>'<article>'+k+'<strong>'+x+'</strong></article>').join('');
+function group(k,count=false){let g={};for(let r of rows)g[r[k]]=(g[r[k]]||0)+(count?1:r[4]/100);return Object.entries(g)}
+function bars(k,label,count=false){let g=group(k,count).sort((a,b)=>b[1]-a[1]).slice(0,8);return '<h2>'+label+'</h2>'+g.map(([key,x])=>'<div class=r><span>'+key+'</span><div><i style="width:'+x/g[0][1]*100+'%;background:'+(count?'#cd6136':'#088579')+'"></i></div><b>'+fmt(x)+'</b></div>').join('')}
+function trend(){let g=Object.fromEntries(group(0)),dates=Object.keys(g).sort(),start=new Date(dates[0]+'-01'),max=Math.max(...Object.values(g)),pts=[],labels='',months=[];
+for(let d=start;d.toISOString().slice(0,7)<=dates.at(-1);d.setUTCMonth(d.getUTCMonth()+1))months.push(d.toISOString().slice(0,7));
+months.forEach((m,i)=>{let x=60+i*505/(months.length-1),y=253-212*(g[m]||0)/max;pts.push(x+','+y);labels+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#08796f"><title>'+m+' R$ '+fmt(g[m]||0)+'</title></circle>';if(i%Math.ceil(months.length/5)==0)labels+='<text x="'+x+'" y="280" text-anchor="middle">'+m+'</text>'});
+return '<h2>Monthly item sales · R$ thousands</h2><svg viewBox="0 0 600 300" font-size="14" fill="#365566">'+[0,.25,.5,.75,1].map(t=>'<path stroke="#deeaeb" d="M55 '+(253-t*212)+'h525"/><text x="47" text-anchor="end" y="'+(258-t*212)+'">'+(max*t/1000).toFixed(1)+'</text>').join('')+'<polyline fill="none" stroke="#08796f" stroke-width="3" points="'+pts.join(' ')+'"/>'+labels+'</svg>'}
+el('left').innerHTML=v?bars(2,'Top categories by sales · R$'):trend();
+el('right').innerHTML=v?bars(2,'Top categories by items',true):bars(1,'Top customer states · R$');
+}render(0)
+</script>

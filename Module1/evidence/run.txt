@@ -1,0 +1,20 @@
+         sales_brl  freight_brl  orders  items
+month                                         
+2017-11  987765.37    165598.83    7289   8475
+2018-05  977544.69    151229.83    6749   7810
+2018-04  973534.09    159344.84    6798   7827
+        sales_brl  freight_brl  orders  items
+state                                        
+SP     5067633.16    702069.99   40501  46448
+RJ     1759651.13    295750.44   12350  14143
+MG     1552481.83    266409.84   11354  12916
+                 sales_brl  freight_brl  orders  items
+category                                              
+Health Beauty   1233131.72    178957.81    8647   9465
+Watches Gifts   1166176.98     98156.14    5495   5859
+Bed Bath Table  1023434.76    201774.50    9272  10953
+All checks passed. Delivered lines, orders, buyers, BRL sales, BRL freight:
+110197 96478 93358 13221498.11 2198275.64
+2016-09-15 2018-08-29 137.0415857501192
+Products with missing category / missing translation 610 623
+ZIP prefixes padded: 23995
