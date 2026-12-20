@@ -6,19 +6,23 @@ University of Management and Technology · Data Warehousing and Business Intelli
 
 | Sequence | Scope | Start here |
 | --- | --- | --- |
-| 01 | Five Olist sources, cleaning, joins and descriptive analysis | [Module 1](Module1/) |
-| 02 | Star schema, integrity checks, five SQL analyses and six validated KPIs | [Module 2](Module2/) |
+| 01 | Five Olist sources, cleaning, joins and descriptive analysis | [Module 1 report](Module1/Module1_Report.pdf) |
+| 02 | Star schema, integrity checks, five SQL analyses and six validated KPIs | [Module 2 report](Module2/Module2_Report.pdf) |
 
-## Reproduce the analysis
+## Open the database
 
-Extract the repository archive before running the scripts. The Module 1 transformation reads the five original CSV tables from Olist. Use Python with pandas 2.2.3 for Module 1. From the repository root run the following commands in order.
+Extract the ZIP and run `python restore.py` from the top folder. This uses the Python standard library to unpack the SQLite export and join the two large source tables. It verifies all three restored files before writing them. You can now query Module2/Olist.sqlite directly. Both reports and all CSV query results can also be read without installing software.
+
+## Rebuild both modules
+
+Use a fresh extraction with Python 3.11 or 3.12. The following commands restore the sources, regenerate the cleaned files and Tableau workbook, transfer the three inputs and rebuild the warehouse in sequence.
 
 ```sh
-python Module1/code/etl.py
-python Module1/code/summary.py
-python prepare_inputs.py
-python Module2/build.py
+python -m pip install pandas==2.2.3
+python rebuild.py
 ```
+
+For optional dashboard and screenshot generation, see the [Module 1 notes](Module1/) and [Module 2 notes](Module2/). Public files omit account screenshots and nonpublic dashboard links. The public Module 1 report uses the same aggregate data for its charts.
 
 The second module uses Python's standard library. Open the generated Module2/Olist.sqlite with a SQLite client and execute [the five queries](Module2/sql/04_analysis.sql) and [KPI calculations](Module2/sql/05_kpis.sql). The [validation output](Module2/results/validation.csv) compares SQL totals with the cleaned headers and items. The optional PyQt5 viewer displays the results without modifying the database.
 

@@ -1,5 +1,8 @@
 # Module 1 · Integration and sales analysis
 
+**Repository edition.** Start with [the root instructions](../README.md). Run `python restore.py` from the root to unpack the original sources and SQLite export. Run `python rebuild.py` to generate all intermediate CSV inputs. The optional PyQt5 captures can be regenerated from Module2 with `python viewer.py --capture`. Four captures are embedded in the Module 2 report.
+
+
 From the repository root, install pandas 2.2.3. The [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) supplies the five raw CSV files for orders, order items, customers, products and category translation. Place the original files under Module1/raw if needed.
 
 Run `python Module1/code/etl.py` and `python Module1/code/summary.py`. ETL validates each source key, preserves repeated purchases, joins each item to its customer and product, and reconciles delivered orders. Review the audit, sales summaries and generated cleaned tables before continuing to [Module 2](../Module2/).

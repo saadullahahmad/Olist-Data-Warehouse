@@ -1,5 +1,8 @@
 # Olist marketplace | UMT Data Warehousing & BI | Category B
 
+**Repository edition.** Start with [the root instructions](../README.md). Run `python restore.py` from the root to unpack the original sources and SQLite export. Run `python rebuild.py` to generate all intermediate CSV inputs. The optional PyQt5 captures can be regenerated from Module2 with `python viewer.py --capture`. Four captures are embedded in the Module 2 report.
+
+
 Read Module2_Report.pdf first. Open Olist.sqlite directly with any current SQLite client. Run sql/04_analysis.sql and sql/05_kpis.sql in that database. For a quick test run SELECT COUNT(*) FROM delivered and expect 110197. The SQL uses window functions (SQLite 3.25 or newer).
 
 ## Rebuild on Windows
