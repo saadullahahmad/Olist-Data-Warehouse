@@ -2,20 +2,21 @@
 
 University of Management and Technology · Data Warehousing and Business Intelligence · Category B
 
-[Download both modules](https://github.com/saadullahahmad/Olist-Data-Warehouse/archive/refs/heads/main.zip)
+[Download all modules](https://github.com/saadullahahmad/Olist-Data-Warehouse/archive/refs/heads/main.zip)
 
 | Sequence | Scope | Start here |
 | --- | --- | --- |
 | 01 | Five Olist sources, cleaning, joins and descriptive analysis | [Module 1 report](Module1/Module1_Report.pdf) |
 | 02 | Star schema, integrity checks, five SQL analyses and six validated KPIs | [Module 2 report](Module2/Module2_Report.pdf) |
+| 03 | Six OLAP queries, filtered KPI checks, and inputs for the Looker Studio and Tableau dashboards | [Module 3 notes](Module3/) |
 
 ## Open the database
 
 Extract the ZIP and run `python restore.py` from the top folder. This uses the Python standard library to unpack the SQLite export and join the two large source tables. It verifies all three restored files before writing them. You can now query Module2/Olist.sqlite directly. Both reports and all CSV query results can also be read without installing software.
 
-## Rebuild both modules
+## Rebuild all modules
 
-Use a fresh extraction with Python 3.11 or 3.12. The following commands restore the sources, regenerate the cleaned files and Tableau workbook, transfer the three inputs and rebuild the warehouse in sequence.
+Use a fresh extraction with Python 3.11 or 3.12. The following commands restore the sources, regenerate the cleaned files and Tableau workbook, transfer the three inputs and rebuild the warehouse. They then run the OLAP queries and write the dashboard files.
 
 ```sh
 python -m pip install pandas==2.2.3
